@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.tmp/
+docs/dsh/
+.env
+*.log
+dsh-reply-chime-codex.md

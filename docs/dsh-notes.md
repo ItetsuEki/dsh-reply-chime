@@ -1,0 +1,10 @@
+# DSH integration notes
+
+Checked against the bundled documentation and implementation of DSH 0.2.2-rc.5.
+
+- Package manifests declare a bundle patch and export the browser half from `./client`. The Loader discovers the host component from a patch row using the bare package name. The prebuilt browser factory registers under that same name and immediately mounts when the required services are available.
+- The Plugins page accepts tarballs, local paths and Git sources. The local installation reader recognizes `.tgz` and `.tar.gz` as tarballs. The checked installation interface documents npm bundles and exposes no native `.dsh` archive format.
+- The host exports a Schemastery Config whose persisted fields are volatile. Its optional Settings child registers a manual configuration policy. The installed DSH runtime supplies Schemastery. The browser form reads accepted settings and saves atomic path operations fenced by revision. The settings component registers under `plugins.row.config` with a bundle-name and row-id key.
+- `uiSession.adapter.current` identifies the main conversation. `sessions.binding(id).eventSource` exposes synchronous append deltas and `uiSession.sessionStatus` exposes pending interaction keys. `uiWorkspace.openSession(id)` opens the conversation. The native composer takes over when there is a pending approval. The checked service does not expose an API for jumping to a completed turn by log sequence.
+- The desktop renderer supplies Web Notifications and its Electron permission request handler approves non-media requests for the app shell. The product preload exposes no documented BrowserWindow restore operation to regular client code. Window focus is requested via the DOM API. Desktop restore and notification display remain Windows acceptance items.
+- UI copy is registered through the locale service. The page renders as a React slot and uses DSH alias tokens. DSH runtime libraries used to render the local screenshots are excluded from the repository and archives.
