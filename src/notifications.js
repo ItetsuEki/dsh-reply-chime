@@ -35,6 +35,17 @@ export function createNotifier(environment, { translate, navigate, icon }) {
     displayed.clear()
   }
 
+  function notificationTag(cue) {
+    if (!cue) return 'rc-test'
+    // Older Electron versions include the origin and this tag in the 64-character Windows toast tag.
+    const key = JSON.stringify([cue.id, cue.kind, cue.key])
+    let hash = 0xcbf29ce484222325n
+    for (let i = 0; i < key.length; i++) {
+      hash = BigInt.asUintN(64, (hash ^ BigInt(key.charCodeAt(i))) * 0x100000001b3n)
+    }
+    return 'rc-' + hash.toString(36)
+  }
+
   function show(cue, onlyWhenUnfocused, onError) {
     if (disposed) return 'unsupported'
     const status = permission()
@@ -48,7 +59,7 @@ export function createNotifier(environment, { translate, navigate, icon }) {
     try {
       const toast = new environment.Notification(translate('brand'), {
         body: cue ? headline + ' · ' + translate(message) : translate('testBody'),
-        tag: cue ? JSON.stringify(['dsh-reply-chime', cue.id, cue.kind, cue.key]) : 'dsh-reply-chime-test',
+        tag: notificationTag(cue),
         silent: true,
         icon,
       })

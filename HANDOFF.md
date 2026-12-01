@@ -1,11 +1,11 @@
-# DSH 回复提示音 0.1.1 预览交接
+# DSH 回复提示音 0.1.2 预览交接
 
-包名 `dsh-reply-chime`。当前目录是源码根目录。`dist/dsh-reply-chime-0.1.1.tgz` 用于安装，`dist/dsh-reply-chime-0.1.1.zip` 是源码归档。两项 SHA-256 见同目录的 `SHA256SUMS`。测试与验证结果见 [VERIFICATION-REPORT.md](VERIFICATION-REPORT.md)。
+包名 `dsh-reply-chime`。当前目录是源码根目录。`dist/dsh-reply-chime-0.1.2.tgz` 用于安装，`dist/dsh-reply-chime-0.1.2.zip` 是源码归档。两项 SHA-256 见同目录的 `SHA256SUMS`。测试与验证结果见 [VERIFICATION-REPORT.md](VERIFICATION-REPORT.md)。
 
 ## 你现在要做的
 
 1. **先移除旧临时插件。** 打开 `%USERPROFILE%\.dsh\profiles\<profile>\cordis.patch.yml`，找到 `id: reply-chime`、`name` 指向旧版绝对路径的条目。删除该条目。如果对应的 `insert` 只有这一项，删除整个块。保存后等热重载，或重启 DSH。旧挂载仍在时会双响。
-2. **安装。** DSH → Plugins → Add plugin，选择 `dist/dsh-reply-chime-0.1.1.tgz`，安装并启用。若已安装 0.1.0，先记下设置并从插件详情页卸载 0.1.0。
+2. **安装。** DSH → Plugins → Add plugin，选择 `dist/dsh-reply-chime-0.1.2.tgz`，安装并启用。若已安装较早的预览版，先记下设置并从插件详情页卸载旧版。
 3. **配置。** 打开已安装的 Reply chime → Configure，试听音色，调音量，保存。发送测试通知并确认 Windows 权限。
 4. **本机验收。** 按 [LOCAL-VERIFICATION.md](LOCAL-VERIFICATION.md) 逐项检查。尤其检查最小化后点击通知能否把 DSH 置前并打开会话。
 5. **反馈结果。** 全部通过时回复「本机验收通过」。失败时附上编号和环境。先修复并重新打包，复验失败项和受影响的回归项。

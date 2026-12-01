@@ -208,6 +208,30 @@ test('denied and unsupported notifications silently skip requests and display', 
   }
 })
 
+test('long session IDs and interaction keys stay within the Electron Windows toast tag limit', () => {
+  const tags = []
+  class Native {
+    static permission = 'granted'
+    constructor(_title, { tag }) {
+      assert.ok(('n#dsh-app://app#' + tag).length <= 64)
+      tags.push(tag)
+    }
+    close() {}
+  }
+  const notifier = createNotifier({ Notification: Native }, { translate: key => key })
+  const cue = { kind: 'complete', id: 'a'.repeat(100), key: 100 }
+  assert.equal(notifier.show(cue, false), 'notificationSent')
+  assert.equal(notifier.show(cue, false), 'notificationSent')
+  assert.equal(notifier.show({ ...cue, key: 101 }, false), 'notificationSent')
+  assert.equal(notifier.show({ ...cue, id: 'b'.repeat(100) }, false), 'notificationSent')
+  assert.equal(notifier.show({ ...cue, kind: 'attention', interaction: 'approval', key: '审批'.repeat(100) }, false), 'notificationSent')
+  assert.equal(notifier.show(undefined, false), 'notificationSent')
+  assert.equal(tags[0], tags[1])
+  assert.equal(new Set(tags).size, 5)
+  assert.ok(tags.every(tag => tag.length <= 16 && /^rc-[a-z0-9]+$/.test(tag)))
+  notifier.dispose()
+})
+
 test('generated client uses the manifest module ID and only the shared React runtime', () => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)))
   const bundle = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
