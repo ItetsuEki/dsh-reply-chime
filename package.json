@@ -8,7 +8,7 @@
   "icon": "./icon.svg",
   "repository": {
     "type": "git",
-    "url": "."
+    "url": "git+https://github.com/ItetsuEki/dsh-reply-chime.git"
   },
   "engines": {
     "dsh": "0.2.2-rc.5"
