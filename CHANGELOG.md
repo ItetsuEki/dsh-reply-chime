@@ -2,7 +2,7 @@
 
 ## 0.1.1
 
-- Display Chinese plugin details in DSH when Chinese is selected.
+- Localize the DSH plugin details and provide English and Simplified Chinese GitHub READMEs.
 
 ## 0.1.0
 

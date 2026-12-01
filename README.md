@@ -1,5 +1,7 @@
 # DSH Reply Chime
 
+**English** · [简体中文](README.zh.md)
+
 Reply Chime plays short sounds and can send system notifications when the main conversation finishes or a conversation needs your input. Version 0.1.1 is a Windows desktop preview for DSH 0.2.2-rc.5.
 
 [中文版与功能说明](docs/DETAIL.md) · [安装验收清单](LOCAL-VERIFICATION.md) · [验证报告](VERIFICATION-REPORT.md)

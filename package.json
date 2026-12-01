@@ -27,7 +27,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "docs/DETAIL.md"
+    "docs/DETAIL.md",
+    "docs/DETAIL.en.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

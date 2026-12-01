@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "Reply chime",
-    "description": "Play a sound when a reply finishes or needs your attention."
+    "description": "Play a sound when a reply finishes or needs your attention.",
+    "detail": "docs/DETAIL.en.md"
   },
   "messages": {
     "title": "Reply chime",
