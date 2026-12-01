@@ -13,7 +13,8 @@
 | Edge 预览 | 使用 DSH 内置 React 与模拟设置、通知服务。通过 390px 横向布局、五种音色选项、保存冲突保留草稿、重试持久化、默认值预览与放弃、测试通知、中英文切换 |
 | 截图 | 已检查 [浅色英文](docs/screenshots/settings-light.png) 和 [深色中文](docs/screenshots/settings-dark.png)。均为独立预览 |
 | `npm pack --dry-run` 与 `npm run pack` | npm 白名单包含 Host、Client、patch、locale、icon、README 和 LICENSE。源码 ZIP 与 Git 提交配套。SHA-256 见 `dist/SHA256SUMS` |
-| 隔离 DSH CLI | 离线从 `.tgz` 安装，使用 `--dump-config` 和 `--dump-config-schema` 检查配置层与 Schema，再卸载并检查配置层撤下 |
+| 隔离 DSH CLI 基础配置 | 最终 `.tgz` 离线安装成功，`--dump-config` 确认配置层，`--dump-config-schema` 读到插件字段，卸载后配置层撤下 |
+| 隔离 DSH CLI Web 模板 | 最终 `.tgz` 安装、配置层检查及卸载通过。模板的整树 Schema 检查返回 1，报告四个内置 Loader carrier 错误，卸载插件后同样复现。已安装时输出包含插件字段 |
 
 ## 尚未验证
 
