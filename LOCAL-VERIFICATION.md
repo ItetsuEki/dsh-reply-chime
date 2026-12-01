@@ -1,6 +1,6 @@
 # Windows 本机验收
 
-**环境**　Windows 10/11、DSH 0.2.2-rc.5、插件 0.1.0。请记下实际 DSH 版本和 Windows 版本。先按 [HANDOFF.md](HANDOFF.md) 移除旧临时挂载，再从 `dist/dsh-reply-chime-0.1.0.tgz` 安装并启用。打开插件的「配置」，发送测试通知以确认权限。
+**环境**　Windows 10/11、DSH 0.2.2-rc.5、插件 0.1.1。请记下实际 DSH 版本和 Windows 版本。先按 [HANDOFF.md](HANDOFF.md) 移除旧临时挂载，再从 `dist/dsh-reply-chime-0.1.1.tgz` 安装并启用。打开插件的「配置」，发送测试通知以确认权限。
 
 | 编号 | 操作 | 预期 |
 | --- | --- | --- |

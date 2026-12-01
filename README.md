@@ -1,6 +1,6 @@
 # DSH Reply Chime
 
-Reply Chime plays short sounds and can send system notifications when the main conversation finishes or a conversation needs your input. Version 0.1.0 is a Windows desktop preview for DSH 0.2.2-rc.5.
+Reply Chime plays short sounds and can send system notifications when the main conversation finishes or a conversation needs your input. Version 0.1.1 is a Windows desktop preview for DSH 0.2.2-rc.5.
 
 [中文版与功能说明](docs/DETAIL.md) · [安装验收清单](LOCAL-VERIFICATION.md) · [验证报告](VERIFICATION-REPORT.md)
 
@@ -13,14 +13,14 @@ The screenshots render the plugin with DSH’s React runtime and a simulated set
 ## Install
 
 1. If you installed the temporary plugin, open `%USERPROFILE%\.dsh\profiles\<profile>\cordis.patch.yml`. Remove the old `reply-chime` entry whose `name` points to a local `index.js`. Remove the enclosing `insert` item only if it contains that entry alone. Save and restart DSH, or wait for the entry to unload.
-2. Download `dsh-reply-chime-0.1.0.tgz` from the release page when available. For the local preview, use the file in `dist/`. If you want to verify the download, compare `Get-FileHash <path-to-tgz> -Algorithm SHA256` with its entry in `SHA256SUMS`.
+2. Download `dsh-reply-chime-0.1.1.tgz` from the release page when available. For the local preview, use the file in `dist/`. If you want to verify the download, compare `Get-FileHash <path-to-tgz> -Algorithm SHA256` with its entry in `SHA256SUMS`.
 3. In DSH, open **Plugins → Add plugin**, select the tarball or paste its absolute path, and select **Install → Enable now**.
 4. Open **Plugins → Installed plugins → Reply chime → Configure**. Try the two preview buttons and the five presets. Select **Save changes** and verify after restarting. The volume slider saves when you release it or leave it.
 
 For a local checkout, use the directory path in **Add plugin**. The release source archive and repository include the built `lib/client.js`. Run `npm run build` after source edits. With DSH CLI installed, you can also use:
 
 ```powershell
-dsh plugin --profile <profile> add .\dsh-reply-chime-0.1.0.tgz
+dsh plugin --profile <profile> add .\dsh-reply-chime-0.1.1.tgz
 ```
 
 The portable installation format is `.tgz`. The `.zip` contains source. Registry installation is an optional future distribution channel. The preview uses the unscoped npm package name `dsh-reply-chime`. A publisher needs ownership of that name or a scope they control before publishing. Changing the package name also changes the DSH bundle identity.

@@ -1,6 +1,6 @@
 {
   "name": "dsh-reply-chime",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Completion sounds and desktop notifications for DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,8 @@
     "shared/settings.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "icon.svg"
+    "icon.svg",
+    "docs/DETAIL.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

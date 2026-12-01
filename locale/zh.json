@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "回复提示音",
-    "description": "回复结束或需要你处理时，播放提示音。"
+    "description": "回复结束或需要你处理时，播放提示音。",
+    "detail": "docs/DETAIL.md"
   },
   "messages": {
     "title": "回复提示音",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Display Chinese plugin details in DSH when Chinese is selected.
+
 ## 0.1.0
 
 - Repackaged the DSH reply chime as an installable bundle.
